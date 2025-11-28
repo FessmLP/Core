@@ -1,0 +1,26 @@
+name: Core
+version: 0.0.1
+main: de.faesm.main.Main
+api-version: 1.21
+
+commands:
+  echest:
+    description: Rate mal
+    aliases: ec
+  invsee:
+    description: Spanner ins Inventar von jemand anderem
+  disableSB:
+    description: Deaktiviere dein Scoreboard
+    aliases: nosb
+  home:
+    description: Nach Hause telefonieren
+  deport:
+    description: Praktische Transportmöglichkeit
+  filter:
+    description: Benenne sämtlichen Netherrack in deinem Inventar zu Filter
+  rename:
+    description: Benenne das Item in deiner Hand um
+  back:
+    description: Teleportiere dich zum Ort deines letzten Todes zurück. Nur, wenn du weniger als 3 Stunden Spielzeit hast
+  nsa:
+    description: Quasi eine Superlupe
