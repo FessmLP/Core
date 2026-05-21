@@ -40,6 +40,7 @@ public class Main extends JavaPlugin {
         getCommand("filter").setExecutor(new Filter());
         getCommand("back").setExecutor(new WhatHappened());
         getCommand("nsa").setExecutor(new Nsa());
+        getCommand("gift").setExecutor(new Gift());
 
         PluginManager manager = Bukkit.getPluginManager();
         manager.registerEvents(new Messages(), this);
