@@ -24,3 +24,5 @@ commands:
     description: Teleportiere dich zum Ort deines letzten Todes zurück. Nur, wenn du weniger als 3 Stunden Spielzeit hast
   nsa:
     description: Quasi eine Superlupe
+  gift:
+    description: Schenke einem anderen Spieler etwas
