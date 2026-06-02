@@ -1,7 +1,6 @@
 package de.faesm.commands;
 
 import de.faesm.Utils.ScoreboardGenerator;
-import de.faesm.main.Main;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;

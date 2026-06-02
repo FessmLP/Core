@@ -1,6 +1,6 @@
 package de.faesm.commands;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -21,9 +21,9 @@ public class InvseeCommand implements CommandExecutor {
                     }
                 }
             } else {
-                player.sendMessage(Main.getConsolePrefix() + "§cDachtest du wirklich, dass das funktioniert");
+                player.sendMessage(Core.getConsolePrefix() + "§cDachtest du wirklich, dass das funktioniert");
                 if(args.length > 0) {
-                    Bukkit.broadcastMessage(Main.getConsolePrefix() + "§e[Server] §cDer Pisser §6" + sender.getName() + "§a wollte ins Inventar von §6"+ Bukkit.getPlayer(args[0]).getName() + "§a spannern. So ein Schlingel");
+                    Bukkit.broadcastMessage(Core.getConsolePrefix() + "§e[Server] §cDer Pisser §6" + sender.getName() + "§a wollte ins Inventar von §6"+ Bukkit.getPlayer(args[0]).getName() + "§a spannern. So ein Schlingel");
                 }
             }
         }

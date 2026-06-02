@@ -1,6 +1,6 @@
 package de.faesm.commands;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -21,7 +21,7 @@ public class Deport implements CommandExecutor {
                ItemStack stack = getRelocator();
                 player.setItemInHand(stack);
             } else {
-                player.sendMessage(Main.getConsolePrefix() + "§cDieser Befehl funktioniert nur, wenn du kein Item in der Hand hast");
+                player.sendMessage(Core.getConsolePrefix() + "§cDieser Befehl funktioniert nur, wenn du kein Item in der Hand hast");
             }
         }
         return false;

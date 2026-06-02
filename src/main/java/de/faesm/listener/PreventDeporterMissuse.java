@@ -1,7 +1,7 @@
 package de.faesm.listener;
 
 import de.faesm.commands.Deport;
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,7 +16,7 @@ public class PreventDeporterMissuse implements Listener {
             Player player = event.getPlayer();
             if(player.getItemInHand().equals(Deport.getRelocator())) {
                 event.setCancelled(true);
-                player.sendMessage(Main.getConsolePrefix() + "§cBitte benutze diese Hacke ausschließlich zum deportieren");
+                player.sendMessage(Core.getConsolePrefix() + "§cBitte benutze diese Hacke ausschließlich zum deportieren");
             }
         }
     }

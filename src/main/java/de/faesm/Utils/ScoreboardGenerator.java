@@ -1,6 +1,6 @@
 package de.faesm.Utils;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.Statistic;
@@ -16,7 +16,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class ScoreboardGenerator {
-    private static Plugin plugin = Main.getPlugin();
+    private static Plugin plugin = Core.getPlugin();
     public static ArrayList<Player> disabled = new ArrayList<>();
 
     public void startScoreboard() {
@@ -42,8 +42,8 @@ public class ScoreboardGenerator {
                         }
                         objective.getScore("§3").setScore(9);
                         objective.getScore("§6§lTode: §c§l" + current.getStatistic(Statistic.DEATHS)).setScore(8);
-                        objective.getScore("§6§lFaulheit: §c§l" + Main.getPlugin().getConfigManager().getFaulheit(current.getName())).setScore(7);
-                        objective.getScore("§6§lGesamtfaulheit: §c§l" + Main.getPlugin().getConfigManager().getFaulheit("general")).setScore(6);
+                        objective.getScore("§6§lFaulheit: §c§l" + Core.getPlugin().getConfigManager().getFaulheit(current.getName())).setScore(7);
+                        objective.getScore("§6§lGesamtfaulheit: §c§l" + Core.getPlugin().getConfigManager().getFaulheit("general")).setScore(6);
                         objective.getScore("§6§lSpielzeit: §c§l" + Math.convertTicks(current.getStatistic(Statistic.PLAY_ONE_MINUTE))).setScore(5);
 
                         objective.getScore("§l§a").setScore(4);
@@ -73,10 +73,10 @@ public class ScoreboardGenerator {
 
     public static void disableScoreboard(Player player) {
         if(disabled.contains(player)) {
-            player.sendMessage(Main.getConsolePrefix() + "§aDein Scoreboard wurde aktiviert");
+            player.sendMessage(Core.getConsolePrefix() + "§aDein Scoreboard wurde aktiviert");
             disabled.remove(player);
         } else {
-            player.sendMessage(Main.getConsolePrefix() + "§aDein Scoreboard wurde deaktiviert");
+            player.sendMessage(Core.getConsolePrefix() + "§aDein Scoreboard wurde deaktiviert");
             disabled.add(player);
         }
     }

@@ -1,6 +1,6 @@
 package de.faesm.commands;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -15,8 +15,8 @@ public class Home implements CommandExecutor {
             Player player = (Player) sender;
             if(player.getBedSpawnLocation() != null) {
                 player.teleport(player.getBedSpawnLocation());
-                Bukkit.broadcastMessage(Main.getConsolePrefix() + player.getName() + " §6war zu faul nach Hause zu laufen");
-                Main.getPlugin().getConfigManager().addFaulheit(player.getName());
+                Bukkit.broadcastMessage(Core.getConsolePrefix() + player.getName() + " §6war zu faul nach Hause zu laufen");
+                Core.getPlugin().getConfigManager().addFaulheit(player.getName());
             }
         }
 

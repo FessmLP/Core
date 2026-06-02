@@ -1,6 +1,5 @@
-package de.faesm.main;
+package de.faesm;
 
-import de.faesm.Utils.ConfigData;
 import de.faesm.Utils.ConfigManager;
 import de.faesm.Utils.Recipes;
 import de.faesm.Utils.ScoreboardGenerator;
@@ -15,13 +14,13 @@ import org.bukkit.World;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class Main extends JavaPlugin {
-    private static Main plugin;
+public class Core extends JavaPlugin {
+    private static Core plugin;
     private ConfigManager config;
     private ScoreboardGenerator scg;
     private Recipes recipes;
 
-    public Main() {
+    public Core() {
         plugin = this;
         scg = new ScoreboardGenerator();
         this.config = new ConfigManager();
@@ -63,7 +62,7 @@ public class Main extends JavaPlugin {
         }
     }
 
-    public static Main getPlugin() {
+    public static Core getPlugin() {
         return plugin;
     }
 
