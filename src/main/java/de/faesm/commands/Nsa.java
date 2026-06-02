@@ -1,6 +1,7 @@
 package de.faesm.commands;
 
 import de.faesm.Core;
+import de.faesm.utils.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -15,12 +16,12 @@ public class Nsa implements CommandExecutor {
             Player player = (Player) sender;
             if(player.hasPermission("core.nsa")) {
                 if(args.length == 0) {
-                    player.sendMessage(Core.getConsolePrefix() + "§cBitte benutze /nsa Spieler");
+                    player.sendMessage(Text.withConsolePrefix("§cBitte benutze /nsa Spieler"));
                 }
                 else if(args.length == 1) {
                     Player target = Bukkit.getPlayer(args[0]);
                     if(target == null) {
-                        player.sendMessage(Core.getConsolePrefix() + "§cDer Spieler  §6" + args[0] + "  §ist nicht online");
+                        player.sendMessage(Text.withConsolePrefix("§cDer Spieler  §6" + args[0] + "  §ist nicht online"));
                         return false;
                     }
                     player.sendMessage("§6" + target.getName() + "§a ist auf Level §6" + getXp(target));
@@ -30,9 +31,9 @@ public class Nsa implements CommandExecutor {
                 }
             } else {
                 if(args.length > 0) {
-                    Bukkit.broadcastMessage(Core.getConsolePrefix() + "§cDer Spieler §6" + player.getName() + "§c wollte §6" + args[0] + "§c hinterherspannern");
+                    Bukkit.broadcast(Text.withConsolePrefix("§cDer Spieler §6" + player.getName() + "§c wollte §6" + args[0] + "§c hinterherspannern"));
                 } else {
-                    player.sendMessage(Core.getConsolePrefix() + "§cDieser Befehl ist so nützlich wie die französische Armee");
+                    player.sendMessage(Text.withConsolePrefix("§cDieser Befehl ist so nützlich wie die französische Armee"));
                 }
             }
         }

@@ -63,11 +63,6 @@ public class Core extends JavaPlugin {
         return JavaPlugin.getPlugin(Core.class);
     }
 
-
-    public static String getConsolePrefix() {
-        return "§aWelt §6>> ";
-    }
-
     public ConfigManager getConfigManager() {
         return this.config;
     }

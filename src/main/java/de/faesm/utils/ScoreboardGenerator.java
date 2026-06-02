@@ -73,10 +73,10 @@ public class ScoreboardGenerator {
 
     public static void disableScoreboard(Player player) {
         if(disabled.contains(player)) {
-            player.sendMessage(Core.getConsolePrefix() + "§aDein Scoreboard wurde aktiviert");
+            player.sendMessage(Text.withConsolePrefix("§aDein Scoreboard wurde aktiviert"));
             disabled.remove(player);
         } else {
-            player.sendMessage(Core.getConsolePrefix() + "§aDein Scoreboard wurde deaktiviert");
+            player.sendMessage(Text.withConsolePrefix("§aDein Scoreboard wurde deaktiviert"));
             disabled.add(player);
         }
     }
