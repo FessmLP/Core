@@ -19,20 +19,18 @@ public class Core extends JavaPlugin {
     private ScoreboardGenerator scg;
     private Recipes recipes;
 
-    public Core() {
+    @Override
+    public void onEnable() {
         scg = new ScoreboardGenerator();
         this.config = new ConfigManager();
         recipes = new Recipes();
-    }
 
-    @Override
-    public void onEnable() {
         scg.startScoreboard();
         getCommand("echest").setExecutor(new Enderchest());
         getCommand("invsee").setExecutor(new InvseeCommand());
         getCommand("deport").setExecutor(new Deport());
         getCommand("home").setExecutor(new Home());
-        getCommand("DisableSB").setExecutor(new DisableScoreboard());
+        getCommand("disableSB").setExecutor(new DisableScoreboard());
         getCommand("rename").setExecutor(new Rename());
         getCommand("filter").setExecutor(new Filter());
         getCommand("back").setExecutor(new WhatHappened());
@@ -52,6 +50,7 @@ public class Core extends JavaPlugin {
         recipes.addRecipes();
     }
 
+    @Override
     public void onDisable() {
         config.saveData();
         Bukkit.savePlayers();
