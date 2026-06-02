@@ -1,6 +1,5 @@
 package de.faesm.commands;
 
-import de.faesm.Core;
 import de.faesm.utils.Text;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
@@ -12,7 +11,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
-public class Deport implements CommandExecutor {
+public class DeportCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {

@@ -1,6 +1,6 @@
 package de.faesm.listener;
 
-import de.faesm.commands.Deport;
+import de.faesm.commands.DeportCommand;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.*;
@@ -13,7 +13,7 @@ public class Relocate implements Listener {
     @EventHandler
     public void onDeport(PlayerInteractEntityEvent event) {
         Player player = event.getPlayer();
-        if(player.getItemInHand().equals(Deport.getRelocator())) {
+        if(player.getItemInHand().equals(DeportCommand.getRelocator())) {
             Entity mob = event.getRightClicked();
             if(mob instanceof Villager || mob instanceof Cow || mob instanceof Pig || mob instanceof Sheep || mob instanceof Chicken || mob instanceof Cat || mob instanceof Ocelot ) {
                 //Soll nur mit gewissen Mobs funktionieren

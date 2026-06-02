@@ -1,6 +1,5 @@
 package de.faesm.commands;
 
-import de.faesm.Core;
 import de.faesm.utils.Text;
 import org.bukkit.Statistic;
 import org.bukkit.command.Command;
@@ -9,7 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class WhatHappened implements CommandExecutor {
+public class WhatHappenedCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if(sender instanceof Player) {

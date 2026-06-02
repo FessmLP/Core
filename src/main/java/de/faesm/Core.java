@@ -26,16 +26,16 @@ public class Core extends JavaPlugin {
         recipes = new Recipes();
 
         scg.startScoreboard();
-        getCommand("echest").setExecutor(new Enderchest());
+        getCommand("echest").setExecutor(new EnderchestCommand());
         getCommand("invsee").setExecutor(new InvseeCommand());
-        getCommand("deport").setExecutor(new Deport());
-        getCommand("home").setExecutor(new Home());
-        getCommand("disableSB").setExecutor(new DisableScoreboard());
-        getCommand("rename").setExecutor(new Rename());
-        getCommand("filter").setExecutor(new Filter());
-        getCommand("back").setExecutor(new WhatHappened());
-        getCommand("nsa").setExecutor(new Nsa());
-        getCommand("gift").setExecutor(new Gift());
+        getCommand("deport").setExecutor(new DeportCommand());
+        getCommand("home").setExecutor(new HomeCommand());
+        getCommand("disableSB").setExecutor(new DisableScoreboardCommand());
+        getCommand("rename").setExecutor(new RenameCommand());
+        getCommand("filter").setExecutor(new FilterCommand());
+        getCommand("back").setExecutor(new WhatHappenedCommand());
+        getCommand("nsa").setExecutor(new NsaCommand());
+        getCommand("gift").setExecutor(new GiftCommand());
 
         PluginManager manager = Bukkit.getPluginManager();
         manager.registerEvents(new Messages(), this);
