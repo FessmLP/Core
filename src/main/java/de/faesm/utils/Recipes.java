@@ -1,4 +1,4 @@
-package de.faesm.Utils;
+package de.faesm.utils;
 
 import de.faesm.Core;
 import org.bukkit.Bukkit;

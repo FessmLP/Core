@@ -1,8 +1,8 @@
 package de.faesm;
 
-import de.faesm.Utils.ConfigManager;
-import de.faesm.Utils.Recipes;
-import de.faesm.Utils.ScoreboardGenerator;
+import de.faesm.utils.ConfigManager;
+import de.faesm.utils.Recipes;
+import de.faesm.utils.ScoreboardGenerator;
 import de.faesm.commands.*;
 import de.faesm.listener.AntiMobs;
 import de.faesm.listener.Messages;
