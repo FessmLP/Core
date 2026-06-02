@@ -44,15 +44,15 @@ public class NsaCommand implements CommandExecutor {
     }
 
     private String getX(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockX());
+        return " §6" + target.getLocation().getBlockX();
     }
 
     private String getY(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockY());
+        return " §6" + target.getLocation().getBlockY();
     }
 
     private String getZ(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockZ());
+        return " §6" + target.getLocation().getBlockZ();
     }
 
     private String getDimension(Player target) {
