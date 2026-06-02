@@ -11,8 +11,7 @@ import org.jetbrains.annotations.NotNull;
 public class WhatHappenedCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(player.getStatistic(Statistic.DEATHS) > 0 && player.getStatistic(Statistic.PLAY_ONE_MINUTE) < 216000 && player.getLastDeathLocation() != null) {
                 player.teleport(player.getLastDeathLocation());
             } else {

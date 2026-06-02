@@ -13,8 +13,7 @@ public class GiftCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(args.length > 0) {
                 Player target = Bukkit.getPlayer(args[0]);
                 if(target != null) {

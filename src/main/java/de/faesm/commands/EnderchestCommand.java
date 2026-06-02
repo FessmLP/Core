@@ -10,8 +10,7 @@ import org.jetbrains.annotations.NotNull;
 public class EnderchestCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(args.length > 0 && player.hasPermission("ec")) {
                 if(Bukkit.getPlayer(args[0]) != null) {
                     player.openInventory(Bukkit.getPlayer(args[0]).getEnderChest());

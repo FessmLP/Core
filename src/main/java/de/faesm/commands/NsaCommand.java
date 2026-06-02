@@ -11,8 +11,7 @@ import org.jetbrains.annotations.NotNull;
 public class NsaCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(player.hasPermission("core.nsa")) {
                 if(args.length == 0) {
                     player.sendMessage(Text.withConsolePrefix("§cBitte benutze /nsa Spieler"));

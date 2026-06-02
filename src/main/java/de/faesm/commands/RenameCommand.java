@@ -12,8 +12,7 @@ import org.jetbrains.annotations.NotNull;
 public class RenameCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(!player.getItemInHand().getType().equals(Material.AIR)) {
                 ItemStack stack = player.getItemInHand();
                 ItemMeta meta = stack.getItemMeta();

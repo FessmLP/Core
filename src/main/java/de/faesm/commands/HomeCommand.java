@@ -12,8 +12,7 @@ import org.jetbrains.annotations.NotNull;
 public class HomeCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(player.getBedSpawnLocation() != null) {
                 player.teleport(player.getBedSpawnLocation());
                 Bukkit.broadcast(Text.withConsolePrefix(player.getName() + " §6war zu faul nach Hause zu laufen"));
