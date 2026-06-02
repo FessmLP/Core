@@ -15,13 +15,11 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class Core extends JavaPlugin {
-    private static Core plugin;
     private ConfigManager config;
     private ScoreboardGenerator scg;
     private Recipes recipes;
 
     public Core() {
-        plugin = this;
         scg = new ScoreboardGenerator();
         this.config = new ConfigManager();
         recipes = new Recipes();
@@ -63,8 +61,9 @@ public class Core extends JavaPlugin {
     }
 
     public static Core getPlugin() {
-        return plugin;
+        return JavaPlugin.getPlugin(Core.class);
     }
+
 
     public static String getConsolePrefix() {
         return "§aWelt §6>> ";
