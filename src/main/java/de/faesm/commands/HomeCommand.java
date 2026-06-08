@@ -12,14 +12,17 @@ import org.jetbrains.annotations.NotNull;
 public class HomeCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player player) {
-            if(player.getBedSpawnLocation() != null) {
-                player.teleport(player.getBedSpawnLocation());
-                Bukkit.broadcast(Text.withConsolePrefix(player.getName() + " §6war zu faul nach Hause zu laufen"));
-                Core.getPlugin().getConfigManager().addFaulheit(player.getName());
-            }
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(Text.withConsolePrefix("Du musst ein Spieler sein um diesen Command zu verwenden!"));
+            return false;
         }
-
-        return false;
+        if (null == player.getRespawnLocation()) {
+            player.sendMessage(Text.withConsolePrefix("§cDu hast noch kein Bett gesetzt!"));
+            return false;
+        }
+        player.teleport(player.getRespawnLocation());
+        Bukkit.broadcast(Text.withConsolePrefix(player.getName() + " §6war zu faul nach Hause zu laufen"));
+        Core.getPlugin().getConfigManager().addFaulheit(player.getName());
+        return true;
     }
 }
