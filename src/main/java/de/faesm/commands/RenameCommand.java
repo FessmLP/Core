@@ -1,5 +1,7 @@
 package de.faesm.commands;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -12,27 +14,23 @@ import org.jetbrains.annotations.NotNull;
 public class RenameCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player player) {
-            if(!player.getItemInHand().getType().equals(Material.AIR)) {
-                ItemStack stack = player.getItemInHand();
-                ItemMeta meta = stack.getItemMeta();
-                if(args.length != 0) {
-                    String name = "";
-                    if(args.length > 1) {
-                        for(String s : args) {
-                            name = name + s + " ";
-                        }
-                        name = name.substring(0,name.length() - 1);
-                    } else {
-                        name = args[0];
-                    }
-                    meta.setDisplayName(name.replaceAll("&","§"));
-                    stack.setItemMeta(meta);
-                    player.setItemInHand(stack);
-                }
-            }
+        if (!(sender instanceof Player player)) {
+            return false;
         }
-
-        return false;
+        ItemStack itemInHand = player.getInventory().getItemInMainHand();
+        if (itemInHand.getType().equals(Material.AIR)) {
+            player.sendMessage(Component.text("Du musst ein Item in der Hand halten, um es umbenennen zu können!", NamedTextColor.GOLD));
+            return true;
+        }
+        if (0 == args.length) {
+            player.sendMessage(Component.text("Du musst einen Namen angeben!", NamedTextColor.GOLD));
+            return false;
+        }
+        ItemMeta meta = itemInHand.getItemMeta();
+        String name = String.join(" ", args);
+        meta.displayName(Component.text(name.replace("&", "§")));
+        itemInHand.setItemMeta(meta);
+        player.getInventory().setItemInMainHand(itemInHand);
+        return true;
     }
 }
