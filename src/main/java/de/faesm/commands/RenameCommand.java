@@ -15,6 +15,7 @@ public class RenameCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if (!(sender instanceof Player player)) {
+            sender.sendMessage("Du musst ein Spieler sein um diesen Command zu verwenden!");
             return false;
         }
         ItemStack itemInHand = player.getInventory().getItemInMainHand();
