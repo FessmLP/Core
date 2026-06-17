@@ -9,11 +9,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
-public class Filter implements CommandExecutor {
+public class FilterCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             for (ItemStack i : player.getInventory()) {
                 if(i != null && i.getType().equals(Material.NETHERRACK)) {
                     ItemMeta meta = i.getItemMeta();

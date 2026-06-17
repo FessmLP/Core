@@ -1,7 +1,7 @@
 package de.faesm.listener;
 
-import de.faesm.commands.Deport;
-import de.faesm.main.Main;
+import de.faesm.commands.DeportCommand;
+import de.faesm.utils.Text;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,9 +14,9 @@ public class PreventDeporterMissuse implements Listener {
     public void onWoodenHoeUse(PlayerInteractEvent event) {
         if(event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && (event.getClickedBlock().getType().equals(Material.DIRT) || event.getClickedBlock().getType().equals(Material.GRASS_BLOCK))) {
             Player player = event.getPlayer();
-            if(player.getItemInHand().equals(Deport.getRelocator())) {
+            if(player.getItemInHand().equals(DeportCommand.getRelocator())) {
                 event.setCancelled(true);
-                player.sendMessage(Main.getConsolePrefix() + "§cBitte benutze diese Hacke ausschließlich zum deportieren");
+                player.sendMessage(Text.withConsolePrefix("§cBitte benutze diese Hacke ausschließlich zum deportieren"));
             }
         }
     }

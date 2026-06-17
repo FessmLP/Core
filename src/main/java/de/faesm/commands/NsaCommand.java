@@ -1,6 +1,6 @@
 package de.faesm.commands;
 
-import de.faesm.main.Main;
+import de.faesm.utils.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -8,19 +8,18 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class Nsa implements CommandExecutor {
+public class NsaCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(player.hasPermission("core.nsa")) {
                 if(args.length == 0) {
-                    player.sendMessage(Main.getConsolePrefix() + "§cBitte benutze /nsa Spieler");
+                    player.sendMessage(Text.withConsolePrefix("§cBitte benutze /nsa Spieler"));
                 }
                 else if(args.length == 1) {
                     Player target = Bukkit.getPlayer(args[0]);
                     if(target == null) {
-                        player.sendMessage(Main.getConsolePrefix() + "§cDer Spieler  §6" + args[0] + "  §ist nicht online");
+                        player.sendMessage(Text.withConsolePrefix("§cDer Spieler  §6" + args[0] + "  §ist nicht online"));
                         return false;
                     }
                     player.sendMessage("§6" + target.getName() + "§a ist auf Level §6" + getXp(target));
@@ -30,9 +29,9 @@ public class Nsa implements CommandExecutor {
                 }
             } else {
                 if(args.length > 0) {
-                    Bukkit.broadcastMessage(Main.getConsolePrefix() + "§cDer Spieler §6" + player.getName() + "§c wollte §6" + args[0] + "§c hinterherspannern");
+                    Bukkit.broadcast(Text.withConsolePrefix("§cDer Spieler §6" + player.getName() + "§c wollte §6" + args[0] + "§c hinterherspannern"));
                 } else {
-                    player.sendMessage(Main.getConsolePrefix() + "§cDieser Befehl ist so nützlich wie die französische Armee");
+                    player.sendMessage(Text.withConsolePrefix("§cDieser Befehl ist so nützlich wie die französische Armee"));
                 }
             }
         }
@@ -45,15 +44,15 @@ public class Nsa implements CommandExecutor {
     }
 
     private String getX(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockX());
+        return " §6" + target.getLocation().getBlockX();
     }
 
     private String getY(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockY());
+        return " §6" + target.getLocation().getBlockY();
     }
 
     private String getZ(Player target) {
-        return " §6" + String.valueOf(target.getLocation().getBlockZ());
+        return " §6" + target.getLocation().getBlockZ();
     }
 
     private String getDimension(Player target) {

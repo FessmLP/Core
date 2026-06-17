@@ -1,4 +1,4 @@
-package de.faesm.Utils;
+package de.faesm.utils;
 
 public class Math {
     public static String convertTicks(int ticks) {

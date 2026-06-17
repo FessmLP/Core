@@ -1,6 +1,6 @@
-package de.faesm.Utils;
+package de.faesm.utils;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -8,9 +8,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapelessRecipe;
 
 public class Recipes {
-    Main plugin;
+    Core plugin;
     public Recipes() {
-        this.plugin = Main.getPlugin();
+        this.plugin = Core.getPlugin();
     }
 
     public void addRecipes() {

@@ -1,6 +1,6 @@
-package de.faesm.Utils;
+package de.faesm.utils;
 
-import de.faesm.main.Main;
+import de.faesm.Core;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -16,7 +16,7 @@ public class ConfigData {
         if (configName == "") {
             configName = "config.yml";
         }
-        file = new File(Main.getPlugin().getDataFolder(), configName);
+        file = new File(Core.getPlugin().getDataFolder(), configName);
         config = YamlConfiguration.loadConfiguration(file);
         if (!file.exists()) {
             createConfig();
