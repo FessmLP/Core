@@ -2,6 +2,7 @@ package de.faesm.commands;
 
 import de.faesm.main.Main;
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -57,10 +58,10 @@ public class Nsa implements CommandExecutor {
     }
 
     private String getDimension(Player target) {
-        if(target.getWorld().getWorldFolder().getName().equalsIgnoreCase("world")) {
+        World.Environment env = target.getWorld().getEnvironment();
+        if(env.equals(World.Environment.NORMAL)) {
             return "§6Overworld";
-        }
-        else if(target.getWorld().getWorldFolder().getName().equalsIgnoreCase("world_nether")) {
+        } else if(env.equals(World.Environment.NETHER)) {
             return "§6Nether";
         }
         return "§6Ende";

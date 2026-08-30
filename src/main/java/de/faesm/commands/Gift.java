@@ -13,17 +13,19 @@ public class Gift implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if(sender instanceof Player) {
-            Player player = (Player) sender;
+        if(sender instanceof Player player) {
             if(args.length > 0) {
                 Player target = Bukkit.getPlayer(args[0]);
+                ItemStack item = player.getInventory().getItemInMainHand();
                 if(target != null) {
-                    if(target.getInventory().firstEmpty() >= 0 && player.getItemOnCursor().getType() != Material.AIR) {
+                    if(target.getInventory().firstEmpty() != -1 && item.getType() != Material.AIR) {
                         //Gifter has Item in Hand and the receiving player has at least one empty inventory slot
-                        ItemStack stack = player.getItemOnCursor();
-                        ItemStack empty = new ItemStack(Material.AIR);
-                        target.getInventory().addItem(stack);
-                        player.setItemOnCursor(empty);
+                        target.getInventory().addItem(item);
+                        player.getInventory().setItemInMainHand(null);
+                        player.sendMessage("§e[Server] §aDu hast §6" + target.getName() + "§a ein Geschenk gemacht");
+                        target.sendMessage("§e[Server] §aDu hast von §6" + player.getName() + "§a ein Geschenk erhalten");
+                    } else {
+                        player.sendMessage("§e[Server] §6Du hast entweder kein Item in der Hand oder §c" + target.getName() + " §6hat keinen freien Platz im Inventar");
                     }
                 }
             }

@@ -23,6 +23,7 @@ public class Recipes {
         NamespacedKey kirschensetzling = new NamespacedKey(plugin, "kirschensetzling");
         NamespacedKey blasseichensetzling = new NamespacedKey(plugin, "blasseichensetzling");
         NamespacedKey mangrovensetzling = new NamespacedKey(plugin, "mangrovensetzling");
+        NamespacedKey quarz = new NamespacedKey(plugin, "quarz");
 
         ItemStack eiche2 = new ItemStack(Material.OAK_SAPLING);
         ItemStack birke2 = new ItemStack(Material.BIRCH_SAPLING);
@@ -33,6 +34,8 @@ public class Recipes {
         ItemStack kirschensetzling2 = new ItemStack(Material.CHERRY_SAPLING);
         ItemStack blasseichensetzling2 = new ItemStack(Material.PALE_OAK_SAPLING);
         ItemStack mangrovensetzling2 = new ItemStack(Material.MANGROVE_PROPAGULE);
+        ItemStack quarz2 = new ItemStack(Material.QUARTZ);
+        quarz2.setAmount(4);
 
         ShapelessRecipe eichensetz = new ShapelessRecipe(eiche, eiche2);
         ShapelessRecipe birkensetz = new ShapelessRecipe(birke, birke2);
@@ -43,6 +46,7 @@ public class Recipes {
         ShapelessRecipe kirschensetz = new ShapelessRecipe(kirschensetzling, kirschensetzling2);
         ShapelessRecipe blasseichensetz = new ShapelessRecipe(blasseichensetzling, blasseichensetzling2);
         ShapelessRecipe mangrovensetz = new ShapelessRecipe(mangrovensetzling, mangrovensetzling2);
+        ShapelessRecipe quartz = new ShapelessRecipe(quarz, quarz2);
 
         for(int i = 0; i < 4; i++) {
             eichensetz.addIngredient(Material.OAK_LEAVES);
@@ -51,10 +55,11 @@ public class Recipes {
             jungelsetz.addIngredient(Material.JUNGLE_LEAVES);
             akaziensetz.addIngredient(Material.ACACIA_LEAVES);
             schwarzeichensetz.addIngredient(Material.DARK_OAK_LEAVES);
-            kirschensetz.addIngredient(Material.CHERRY_SAPLING);
+            kirschensetz.addIngredient(Material.CHERRY_LEAVES);
             blasseichensetz.addIngredient(Material.PALE_OAK_LEAVES);
             mangrovensetz.addIngredient(Material.MANGROVE_LEAVES);
         }
+        quartz.addIngredient(Material.QUARTZ_BLOCK);
 
         Bukkit.addRecipe(eichensetz);
         Bukkit.addRecipe(birkensetz);
@@ -65,5 +70,6 @@ public class Recipes {
         Bukkit.addRecipe(kirschensetz);
         Bukkit.addRecipe(blasseichensetz);
         Bukkit.addRecipe(mangrovensetz);
+        Bukkit.addRecipe(quartz);
     }
 }

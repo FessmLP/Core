@@ -26,3 +26,7 @@ commands:
     description: Quasi eine Superlupe
   gift:
     description: Schenke einem anderen Spieler etwas
+  pray:
+    description: Pray to our lord and savoir Hidetaka Miyazaki
+  replenish:
+    description: Hail to the god of agriculture Cthulhu

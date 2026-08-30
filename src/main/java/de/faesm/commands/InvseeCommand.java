@@ -13,7 +13,7 @@ public class InvseeCommand implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if(sender instanceof Player) {
             Player player = (Player) sender;
-            if(player.getName().equals("FessmLP") && player.isOp()) {
+            if(player.hasPermission("invsee")) {
                 if(args.length > 0) {
                     Player target = Bukkit.getPlayer(args[0]);
                     if(target != null) {

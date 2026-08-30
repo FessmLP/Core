@@ -66,7 +66,7 @@ public class Messages implements Listener {
     }
 
     private int countUwU(String nachricht) {
-        if(nachricht.toLowerCase().contains("uwu") || nachricht.contains("owo")) {
+        if(nachricht.toLowerCase().contains("uwu") || nachricht.toLowerCase().contains("owo")) {
             //Nachricht beinhaltet OwO
             int retval = 0;
 

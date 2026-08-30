@@ -32,7 +32,6 @@ public class ConfigData {
 
     public void createPlayerdata(Player player) {
         if(!checkForPlayer(player)) {
-            Bukkit.broadcastMessage("Oh no, the french are francing again");
             config.set("core.playerdata." + player.getName() + ".uwu", 0);
             config.set("core.playerdata." + player.getName() + ".faulheit", 0);
         }
